@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Asosiy sahifa{% endblock %} | Marketpleys</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+
+<nav class="py-6 px-6 flex justify-between items-center border-b border-gray-200">
+    <a href="/" class="text-xl font-semibold">봉사 활동</a>
+
+    <div class="space-x-6">
+        <a href="{% url 'item:new' %}" class="text-lg font-semibold hover:text-gray-500">Yangi Elon</a>
+        <a href="{% url 'item:items' %}" class="text-lg font-semibold hover:text-gray-500"> Qidirish </a>
+
+        {% if request.user.is_authenticated %}
+    <a href="{% url 'conversation:inbox' %}" class="px-6 py-3 text-lg font-semibold bg-teal-500 text-white rounded-xl hover:bg-teal-700">Xabarlar</a>
+        <a href="{% url 'dashboard:index' %}" class="px-6 py-3 text-lg font-semibold bg-gray-500 text-white rounded-xl hover:bg-gray-700">Barcha elonlar</a>
+        <a href="{% url 'core:logout'  %}" class="px-6 py-3 text-lg font-semibold bg-red-500 text-white rounded-xl hover:bg-red-700">Chiqish</a>
+        
+        
+        {% else %}
+        <a href="{% url 'core:signup' %}" class="px-6 py-3 text-lg font-semibold bg-teal-500 text-white rounded-xl hover:bg-teal-700">Akkaunt ochish</a>
+        <a href="{% url 'core:login'  %}" class="px-6 py-3 text-lg font-semibold bg-gray-500 text-white rounded-xl hover:bg-gray-700">Kirish</a>
+        {% endif %}
+
+    </div>
+</nav>
+
+
+
+
+
+
+     
+    <div class="px-6 py-6">
+       {% block content %}
+       
+        {% endblock %}
+    </div>
+
+
+
+
+
+
+<footer class="mt-16 bg-slate-900 text-slate-200">
+
+  <div class="max-w-7xl mx-auto px-6 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+    
+      <div>
+        <h3 class="text-xl font-bold text-white">Ijaraga berish uchun</h3>
+        <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+          Koreys tili kitoblari (Sejong)ni arzonroq topish, kvartira ijarasi va ko‘ngillilik e’lonlarini
+          bir joyda jamlagan platforma. Tez, qulay, minimal.
+        </p>
+
+        <div class="mt-5 flex gap-3">
+          <a href="https://t.me/coolest_developer" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">Telegram</a>
+          <a href="https://www.instagram.com/akbarshoh_shukirillayev" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">Instagram</a>
+          <a href="https://steamcommunity.com/id/akbarshoh" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">Steam</a>
+        </div>
+
+        <p class="mt-5 text-xs text-slate-400">
+          ⚡ “Ortiqcha sotib olma — ijaraga ol / arzon top.”
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold">Menu</h4>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a href="{% url 'core:index' %}" class="hover:text-white">Bosh sahifa</a></li>
+          <li><a href="{% url 'item:items' %}" class="hover:text-white">Barcha e’lonlar</a></li>
+          <li><a href="{% url 'item:new' %}" class="hover:text-white">Yangi e’lon</a></li>
+          <li><a href="{% url 'conversation:inbox' %}" class="hover:text-white">Xabarlar</a></li>
+        </ul>
+      </div> <div>
+        <h4 class="text-white font-semibold">Yordam & Qoidalar</h4>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a href="#" class="hover:text-white">Kontaktlar</a></li>
+          <li><a href="#" class="hover:text-white">Saytdan foydalanish qoidalari</a></li>
+          <li><a href="#" class="hover:text-white">Maxfiylik siyosati</a></li>
+          <li><a href="#" class="hover:text-white">Shikoyat / Report</a></li>
+        </ul>
+
+        <div class="mt-6 text-sm text-slate-300">
+          <p class="font-semibold text-white">Aloqa</p>
+          <p class="mt-2">📍 Farg`ona / Online</p>
+          <p>✉️ cdn.ak1n@gmail.com</p>
+          <p>🕒 09:00 – 21:00</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+ 
+  <div class="border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row items-center justify-between gap-3">
+      <p class="text-xs text-slate-400">
+        © {% now "Y" %} 봉사 활동. Barcha huquqlar himoyalangan.
+      </p>
+      <div class="flex gap-4 text-xs text-slate-400">
+        <a href="#" class="hover:text-white">Privacy</a>
+        <a href="#" class="hover:text-white">Terms</a>
+        <a href="#" class="hover:text-white">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
